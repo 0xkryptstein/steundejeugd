@@ -1,30 +1,49 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GOFUNDME_WIDGET_URL } from "./donationConfig";
 
+const WIDGET_ORIGIN = new URL(GOFUNDME_WIDGET_URL).origin;
+
 export default function GoFundMeWidget() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [height, setHeight] = useState(500);
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
+    function resizeWidget(event: MessageEvent) {
+      // Only accept resize messages from our own official GoFundMe iframe.
+      if (
+        event.origin !== WIDGET_ORIGIN ||
+        event.source !== iframeRef.current?.contentWindow ||
+        event.data?.type !== "gfm-embed-widget-resize"
+      ) {
+        return;
+      }
 
-    // Keep third-party DOM changes separate from React's managed elements.
-    const embed = document.createElement("div");
-    embed.className = "gfm-embed";
-    embed.dataset.url = GOFUNDME_WIDGET_URL;
+      const nextHeight = Number(event.data.offsetHeight);
+      if (Number.isFinite(nextHeight) && nextHeight > 0) {
+        setHeight(Math.ceil(nextHeight));
+      }
+    }
 
-    const script = document.createElement("script");
-    script.src = "https://www.gofundme.com/static/js/embed.js";
-    script.async = true;
-
-    container.append(embed, script);
-
-    return () => {
-      container.replaceChildren();
-    };
+    window.addEventListener("message", resizeWidget);
+    return () => window.removeEventListener("message", resizeWidget);
   }, []);
 
-  return <div className="gofundmeWidget" ref={containerRef} />;
+  // The official embed script creates this same iframe on DOMContentLoaded.
+  // Rendering it directly also supports Next.js client-side navigation.
+  return (
+    <div className="gofundmeWidget">
+      <iframe
+        ref={iframeRef}
+        className="gfm-embed-iframe"
+        src={GOFUNDME_WIDGET_URL}
+        title="GoFundMe – Geef de jeugd een kans, investeer in de toekomst"
+        width="100%"
+        height={height}
+        loading="lazy"
+        scrolling="no"
+      />
+    </div>
+  );
 }

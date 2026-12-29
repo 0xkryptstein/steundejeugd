@@ -1,4 +1,6 @@
 import Image from "next/image";
+import GoFundMeWidget from "./GoFundMeWidget";
+import { GOFUNDME_URL } from "./donationConfig";
 
 const ArrowIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -714,7 +716,7 @@ export default function Home() {
 
           <div className="fundIntro">
             <p>
-              Met het Stichting Steun de Jeugd willen we €100.000 inzamelen om
+              Met Stichting Steun de Jeugd willen we €100.000 inzamelen om
               jongeren meer kansen, ondersteuning, ontwikkeling en perspectief
               te bieden.
             </p>
@@ -754,13 +756,18 @@ export default function Home() {
             </div>
 
             <div className="fundActions">
-              <a className="fundPrimaryButton" href="/doneren">
-                Steun het fonds
+              <a
+                className="fundPrimaryButton"
+                href={GOFUNDME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Doneer via GoFundMe
                 <ArrowIcon />
               </a>
 
-              <a className="fundSecondaryLink" href="#doelstelling">
-                Bekijk onze doelstelling
+              <a className="fundSecondaryLink" href="/doneren">
+                Andere donatiemogelijkheden
               </a>
             </div>
           </div>
@@ -768,32 +775,16 @@ export default function Home() {
           <div className="fundWidgetArea">
             <span className="fundWidgetLabel">GoFundMe</span>
 
-            <div className="fundWidgetPlaceholder">
-              <div className="fundWidgetLogo">
-                <Image
-                  src="/images/icon-logo.png"
-                  alt=""
-                  width={72}
-                  height={72}
-                />
-              </div>
+            <GoFundMeWidget />
 
-              <h3>Help ons het doel van €100.000 te bereiken.</h3>
-
-              <p>
-                Zodra onze GoFundMe-campagne live staat, verschijnt hier de
-                officiële GoFundMe-widget.
-              </p>
-
-              <div className="fundTarget">
-                <span>Doel</span>
-                <strong>€100.000</strong>
-              </div>
-
-              <a className="fundWidgetButton" href="/doneren">
-                Bekijk donatiemogelijkheden
-              </a>
-            </div>
+            <a
+              className="fundWidgetButton"
+              href={GOFUNDME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Bekijk de actie op GoFundMe
+            </a>
           </div>
         </div>
       </section>

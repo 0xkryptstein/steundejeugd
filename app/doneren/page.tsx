@@ -2,11 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import DonationWallets from "./DonationWallets";
+import CopyIbanButton from "./CopyIbanButton";
+import {
+  DONATION_BANK_NAME,
+  DONATION_IBAN,
+  GOFUNDME_URL,
+} from "../donationConfig";
 
 export const metadata: Metadata = {
   title: "Doneren | Steun de Jeugd",
   description:
-    "Steun Stichting Steun de Jeugd met een donatie via bankoverschrijving of cryptocurrency.",
+    "Steun Stichting Steun de Jeugd met een donatie via GoFundMe, bankoverschrijving of cryptocurrency.",
 };
 
 const ArrowIcon = () => (
@@ -34,19 +40,7 @@ const HeartIcon = () => (
   </svg>
 );
 
-/*
-  Vul hier later de bankgegevens van de stichting in.
-
-  Bijvoorbeeld:
-  const bankIban = "NL00BANK0123456789";
-  const bankName = "Stichting Steun de Jeugd";
-*/
-const bankIban = "";
-const bankName = "Steun de Jeugd";
-
 export default function DonatePage() {
-  const hasBankDetails = bankIban.trim().length > 0;
-
   return (
     <main>
       <header className="siteHeader">
@@ -63,10 +57,10 @@ export default function DonatePage() {
 
         <nav className="nav" aria-label="Hoofdnavigatie">
           <a href="/over-ons">Over ons</a>
-          <a href="#missie-visie">Missie &amp; visie</a>
-          <a href="#doelstelling">Doelstelling</a>
-          <a href="#focus">Waar we helpen</a>
-          <a href="#fonds">Steun het fonds</a>
+          <a href="/#missie-visie">Missie &amp; visie</a>
+          <a href="/#doelstelling">Doelstelling</a>
+          <a href="/#focus">Waar we helpen</a>
+          <a href="/#fonds">Steun het fonds</a>
           <a href="#contact">Contact</a>
         </nav>
 
@@ -86,7 +80,7 @@ export default function DonatePage() {
           </h1>
 
           <p>
-            Met jouw bijdrage help je het Stichting Steun de Jeugd om projecten,
+            Met jouw bijdrage help je Stichting Steun de Jeugd om projecten,
             activiteiten en ondersteuning voor jongeren mogelijk te maken.
             Iedere bijdrage, groot of klein, helpt ons verder.
           </p>
@@ -127,71 +121,95 @@ export default function DonatePage() {
           <h2>Kies hoe je wilt bijdragen.</h2>
 
           <p>
-            Je kunt Stichting Steun de Jeugd ondersteunen via een
-            bankoverschrijving of rechtstreeks met cryptocurrency.
+            Je kunt Stichting Steun de Jeugd ondersteunen via GoFundMe,
+            rechtstreeks via een bankoverschrijving of, zodra de wallets
+            beschikbaar zijn, met cryptocurrency.
           </p>
         </div>
 
         <div className="donationMethodGrid">
-          <article className="bankDonationCard">
+          <article className="gofundmeDonationCard">
             <span className="donationMethodNumber">01</span>
+            <span className="donationMethodType">GoFundMe</span>
 
+            <h3>Geef de jeugd een kans.</h3>
+
+            <p>
+              Steun onze officiële inzamelingsactie voor educatie, cultuur,
+              sport, talentontwikkeling en een betere toekomst voor jongeren.
+            </p>
+
+            <div className="gofundmeDonationGoal">
+              <span>Doelbedrag</span>
+              <strong>€100.000</strong>
+            </div>
+
+            <a
+              className="primaryButton donationCampaignButton"
+              href={GOFUNDME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Doneer via GoFundMe
+              <ArrowIcon />
+            </a>
+          </article>
+
+          <article className="bankDonationCard">
+            <span className="donationMethodNumber">02</span>
             <span className="donationMethodType">Bankoverschrijving</span>
 
             <h3>Doneer rechtstreeks aan de stichting.</h3>
 
             <p>
-              Via een bankoverschrijving kun je rechtstreeks een bijdrage
-              overmaken aan Stichting Steun de Jeugd.
+              Maak zelf een bijdrage over via je eigen bank met onderstaande
+              rekeninggegevens.
             </p>
 
-            {hasBankDetails ? (
-              <div className="bankDetails">
-                <div className="bankDetailRow">
-                  <span>Naam</span>
-                  <strong>{bankName}</strong>
-                </div>
+            <div className="bankDetails">
+              <div className="bankDetailRow">
+                <span>Rekeninghouder</span>
+                <strong>{DONATION_BANK_NAME}</strong>
+              </div>
 
-                <div className="bankDetailRow">
-                  <span>IBAN</span>
-                  <strong>{bankIban}</strong>
-                </div>
+              <div className="bankDetailRow">
+                <span>IBAN</span>
+                <strong className="donationIban">{DONATION_IBAN}</strong>
               </div>
-            ) : (
-              <div className="donationPending">
-                <span>Bankgegevens</span>
-                <strong>Worden binnenkort toegevoegd</strong>
-              </div>
-            )}
+            </div>
+
+            <CopyIbanButton />
           </article>
 
           <article className="cryptoDonationIntro">
-            <span className="donationMethodNumber">02</span>
-
+            <span className="donationMethodNumber">03</span>
             <span className="donationMethodType">Crypto</span>
 
             <h3>Doneer met cryptocurrency.</h3>
 
             <p>
-              Selecteer hieronder de cryptocurrency waarmee je wilt bijdragen.
-              Controleer altijd zorgvuldig het walletadres en het netwerk
-              voordat je een transactie verstuurt.
+              We voegen binnenkort publieke walletadressen toe voor Bitcoin,
+              Ethereum en USDC.
             </p>
 
             <div className="cryptoIntroNotice">
               <strong>Let op</strong>
-
               <p>
                 Verstuur uitsluitend de aangegeven cryptocurrency via het
                 aangegeven netwerk. Cryptotransacties zijn in principe
                 onomkeerbaar.
               </p>
             </div>
+
+            <a className="cryptoDonationLink" href="#crypto-wallets">
+              Bekijk de wallets
+              <ArrowIcon />
+            </a>
           </article>
         </div>
       </section>
 
-      <section className="cryptoSection">
+      <section className="cryptoSection" id="crypto-wallets">
         <div className="cryptoSectionHeader">
           <div>
             <span className="sectionKicker">Crypto wallets</span>
@@ -200,9 +218,9 @@ export default function DonatePage() {
           </div>
 
           <p>
-            De walletadressen worden door Stichting Steun de Jeugd beheerd.
-            Kopieer altijd het adres rechtstreeks vanaf deze pagina en
-            controleer het netwerk voordat je verstuurt.
+            Zodra de officiële walletadressen zijn toegevoegd, kun je hier
+            het ontvangstadres kopiëren. Controleer altijd het netwerk voordat
+            je een donatie verstuurt.
           </p>
         </div>
 
@@ -243,7 +261,7 @@ export default function DonatePage() {
         </a>
       </section>
 
-      <footer className="footer">
+      <footer className="footer" id="contact">
         <div className="footerBrand">
           <Link
             className="footerBrandLink"
@@ -267,10 +285,10 @@ export default function DonatePage() {
 
           <a href="/over-ons">Over ons</a>
           {/* <a href="#over-ons">Over ons</a> */}
-          <a href="#missie-visie">Missie &amp; visie</a>
-          <a href="#doelstelling">Doelstelling</a>
-          <a href="#focus">Waar we helpen</a>
-          <a href="#fonds">Steun het fonds</a>
+          <a href="/#missie-visie">Missie &amp; visie</a>
+          <a href="/#doelstelling">Doelstelling</a>
+          <a href="/#focus">Waar we helpen</a>
+          <a href="/#fonds">Steun het fonds</a>
         </div>
 
         <div className="footerColumn">

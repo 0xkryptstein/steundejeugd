@@ -123,8 +123,7 @@ export default function DonatePage() {
 
           <p>
             Je kunt Stichting Steun de Jeugd ondersteunen via GoFundMe,
-            rechtstreeks via een bankoverschrijving of, zodra de wallets
-            beschikbaar zijn, met cryptocurrency.
+            rechtstreeks via een bankoverschrijving of met cryptocurrency.
           </p>
         </div>
 
@@ -189,8 +188,8 @@ export default function DonatePage() {
             <h3>Doneer met cryptocurrency.</h3>
 
             <p>
-              We voegen binnenkort publieke walletadressen toe voor Bitcoin,
-              Ethereum en USDC.
+              Doneer rechtstreeks met Bitcoin (BTC), Ethereum (ETH), Solana
+              (SOL) of USD Coin (USDC) via de ontvangstadressen van de stichting.
             </p>
 
             <div className="cryptoIntroNotice">
@@ -219,9 +218,10 @@ export default function DonatePage() {
           </div>
 
           <p>
-            Zodra de officiële walletadressen zijn toegevoegd, kun je hier
-            het ontvangstadres kopiëren. Controleer altijd het netwerk voordat
-            je een donatie verstuurt.
+            Kopieer het ontvangstadres van de cryptocurrency waarmee je
+            wilt doneren. Controleer altijd zowel het adres als het aangegeven
+            netwerk voordat je een transactie verstuurt. Gebruik voor USDC
+            uitsluitend het Ethereum-netwerk (ERC-20).
           </p>
         </div>
 

@@ -29,27 +29,36 @@ type CryptoWallet = {
   }
 */
 
+const ETHEREUM_DONATION_ADDRESS = "0x2554b4700a9a9a3abe545507926D877eDa8a1be0";
+
 const cryptoWallets: CryptoWallet[] = [
   {
     name: "Bitcoin",
     ticker: "BTC",
     network: "Bitcoin",
-    address: "",
-    description: "Bitcoin via het Bitcoin netwerk.",
+    address: "bc1qm7nvz6zaqrhmzudnkz5fd8r4qfp9x9yycv3nrx",
+    description: "Verstuur uitsluitend BTC via het Bitcoin-mainnet.",
   },
   {
     name: "Ethereum",
     ticker: "ETH",
     network: "Ethereum",
-    address: "",
-    description: "Ethereum via het Ethereum netwerk.",
+    address: ETHEREUM_DONATION_ADDRESS,
+    description: "Verstuur uitsluitend ETH via het Ethereum-mainnet.",
+  },
+  {
+    name: "Solana",
+    ticker: "SOL",
+    network: "Solana",
+    address: "64JghKcg3crqbBhmCirWbM2utRfFrDpLuhaU8BvbuFAs",
+    description: "Verstuur uitsluitend SOL via het Solana-mainnet.",
   },
   {
     name: "USD Coin",
     ticker: "USDC",
-    network: "Ethereum",
-    address: "",
-    description: "USDC via het Ethereum netwerk.",
+    network: "Ethereum (ERC-20)",
+    address: ETHEREUM_DONATION_ADDRESS,
+    description: "Verstuur uitsluitend USDC (ERC-20) via het Ethereum-mainnet.",
   },
 ];
 

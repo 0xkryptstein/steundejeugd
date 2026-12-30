@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import FooterBankDetails from "../FooterBankDetails";
 import Link from "next/link";
 import DonationWallets from "./DonationWallets";
 import CopyIbanButton from "./CopyIbanButton";
@@ -278,6 +279,8 @@ export default function DonatePage() {
           </Link>
 
           <p>Geef vuur aan de toekomst, steun de jeugd.</p>
+
+          <FooterBankDetails />
         </div>
 
         <div className="footerColumn">

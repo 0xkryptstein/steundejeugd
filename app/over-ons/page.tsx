@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "../siteMetadata";
 import Image from "next/image";
 import FooterBankDetails from "../FooterBankDetails";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Over ons | Stichting Steun de Jeugd",
-  description:
-    "Lees het verhaal van Stichting Steun de Jeugd, opgericht begin 2014 met als doel een betere toekomst voor de jeugd.",
-};
+export const metadata: Metadata = createPageMetadata(
+  "/over-ons",
+  "Over ons | Stichting Steun de Jeugd",
+  "Leer de stichting kennen: sinds 2014 zetten we ons in voor gelijke kansen, ontwikkeling, veiligheid en een betere toekomst voor jongeren.",
+);
 
 const ArrowIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "../siteMetadata";
 import Image from "next/image";
 import FooterBankDetails from "../FooterBankDetails";
 import Link from "next/link";
@@ -10,11 +11,11 @@ import {
   GOFUNDME_URL,
 } from "../donationConfig";
 
-export const metadata: Metadata = {
-  title: "Doneren | Steun de Jeugd",
-  description:
-    "Steun Stichting Steun de Jeugd met een donatie via GoFundMe, bankoverschrijving of cryptocurrency.",
-};
+export const metadata: Metadata = createPageMetadata(
+  "/doneren",
+  "Doneer | Stichting Steun de Jeugd",
+  "Geef jongeren een eerlijke kans. Steun Stichting Steun de Jeugd via GoFundMe, bankoverschrijving of cryptocurrency en draag bij aan een betere toekomst.",
+);
 
 const ArrowIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import FooterBankDetails from "../FooterBankDetails";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -395,6 +396,8 @@ export default function AboutPage() {
           </Link>
 
           <p>Geef vuur aan de toekomst, steun de jeugd.</p>
+
+          <FooterBankDetails />
         </div>
 
         <div className="footerColumn">

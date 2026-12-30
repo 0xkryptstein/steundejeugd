@@ -1,4 +1,5 @@
 import Image from "next/image";
+import FooterBankDetails from "./FooterBankDetails";
 import GoFundMeWidget from "./GoFundMeWidget";
 import { GOFUNDME_URL } from "./donationConfig";
 
@@ -836,6 +837,8 @@ export default function Home() {
           </a>
 
           <p>Geef vuur aan de toekomst, steun de jeugd.</p>
+
+          <FooterBankDetails />
         </div>
 
         <div className="footerColumn">

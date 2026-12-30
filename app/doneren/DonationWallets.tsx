@@ -29,6 +29,8 @@ type CryptoWallet = {
   }
 */
 
+const ETHEREUM_DONATION_ADDRESS = "0x2554b4700a9a9a3abe545507926D877eDa8a1be0";
+
 const cryptoWallets: CryptoWallet[] = [
   {
     name: "Bitcoin",
@@ -41,7 +43,7 @@ const cryptoWallets: CryptoWallet[] = [
     name: "Ethereum",
     ticker: "ETH",
     network: "Ethereum",
-    address: "0x2554b4700a9a9a3abe545507926D877eDa8a1be0",
+    address: ETHEREUM_DONATION_ADDRESS,
     description: "Verstuur uitsluitend ETH via het Ethereum-mainnet.",
   },
   {
@@ -54,9 +56,9 @@ const cryptoWallets: CryptoWallet[] = [
   {
     name: "USD Coin",
     ticker: "USDC",
-    network: "Ethereum",
-    address: "",
-    description: "USDC via het Ethereum netwerk.",
+    network: "Ethereum (ERC-20)",
+    address: ETHEREUM_DONATION_ADDRESS,
+    description: "Verstuur uitsluitend USDC (ERC-20) via het Ethereum-mainnet.",
   },
 ];
 

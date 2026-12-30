@@ -188,8 +188,8 @@ export default function DonatePage() {
             <h3>Doneer met cryptocurrency.</h3>
 
             <p>
-              Doneer rechtstreeks met Bitcoin (BTC), Ethereum (ETH) of Solana
-              (SOL) via de ontvangstadressen van de stichting.
+              Doneer rechtstreeks met Bitcoin (BTC), Ethereum (ETH), Solana
+              (SOL) of USD Coin (USDC) via de ontvangstadressen van de stichting.
             </p>
 
             <div className="cryptoIntroNotice">
@@ -220,8 +220,8 @@ export default function DonatePage() {
           <p>
             Kopieer het ontvangstadres van de cryptocurrency waarmee je
             wilt doneren. Controleer altijd zowel het adres als het aangegeven
-            netwerk voordat je een transactie verstuurt. USDC-donaties zijn
-            nog niet beschikbaar.
+            netwerk voordat je een transactie verstuurt. Gebruik voor USDC
+            uitsluitend het Ethereum-netwerk (ERC-20).
           </p>
         </div>
 

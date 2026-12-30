@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "./siteMetadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Steun de Jeugd",
-  description:
-    "Steun de Jeugd investeert in kansen, talent en ontwikkeling voor jongeren.",
+  ...createPageMetadata(
+    "/",
+    "Stichting Steun de Jeugd | Geef de jeugd een kans",
+    "Sinds 2014 zet Stichting Steun de Jeugd zich in voor educatie, cultuur, sport, talentontwikkeling, preventie, opvang en werk. Geef jongeren een eerlijke kans.",
+  ),
   icons: {
     icon: "/favicon.ico",
   },

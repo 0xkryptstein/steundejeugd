@@ -3505,3 +3505,399 @@ svg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* ========================================
+   RESPONSIVE: MISSIE, VISIE & OVER ONS
+   Desktop layout remains unchanged.
+======================================== */
+
+@media (max-width: 960px) {
+  .missionVisionSection {
+    padding: 80px 0 90px;
+  }
+
+  .missionVisionHeader,
+  .missionVisionGrid,
+  .aboutHero,
+  .aboutStory,
+  .aboutFuture {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .missionVisionHeader,
+  .aboutStory,
+  .aboutFuture {
+    gap: 24px;
+  }
+
+  .missionVisionHeader {
+    align-items: start;
+    margin-bottom: 40px;
+  }
+
+  .missionVisionHeader h2,
+  .missionVisionHeader > p {
+    max-width: 100%;
+  }
+
+  .missionVisionHeader > p {
+    margin: 0;
+  }
+
+  .missionCard,
+  .visionCard {
+    min-width: 0;
+    min-height: 0;
+    padding: 36px;
+  }
+
+  .missionCardTop {
+    margin-bottom: 34px;
+  }
+
+  .missionCard h3,
+  .visionCard h3 {
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  .valuesSection {
+    padding-top: 70px;
+  }
+
+  .valuesHeading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .valuesHeading .sectionKicker {
+    margin-bottom: 0;
+  }
+
+  .valuesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .valueCard {
+    min-width: 0;
+    min-height: 0;
+    padding: 26px;
+  }
+
+  .valueCard h4 {
+    margin-top: 30px;
+    overflow-wrap: anywhere;
+  }
+
+  .valueIcon {
+    margin-bottom: 0;
+  }
+
+  .aboutHero {
+    min-height: 0;
+    gap: 32px;
+    padding: 50px 0 60px;
+  }
+
+  .heroVisual,
+  .aboutHeroVisual {
+    height: auto;
+    min-height: 0;
+  }
+
+  .headerHeroImage,
+  .aboutHeroImage {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    transform: none;
+  }
+
+  .aboutStory,
+  .aboutJourney,
+  .aboutFuture {
+    padding: 80px 0 90px;
+  }
+
+  .aboutStoryColumns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .aboutStoryLead {
+    margin-top: 24px;
+  }
+
+  .aboutPrinciples {
+    padding: 80px 0 90px;
+  }
+
+  .aboutPrinciplesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aboutPrincipleCard {
+    min-width: 0;
+    min-height: 0;
+    padding: 26px;
+  }
+
+  .aboutPrincipleCard:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .aboutPrincipleIcon {
+    margin-bottom: 30px;
+  }
+
+  .aboutFutureRight {
+    align-self: start;
+  }
+
+  .aboutCta {
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 36px;
+  }
+
+  .aboutCtaActions,
+  .aboutHeroActions {
+    flex-wrap: wrap;
+  }
+
+  .footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .footerBrand {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .footerColumn {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .footerLogo {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .missionVisionSection,
+  .aboutHero,
+  .aboutStory,
+  .aboutPrinciplesHeader,
+  .aboutPrinciplesGrid,
+  .aboutJourney,
+  .aboutFuture,
+  .aboutCta,
+  .donateHero,
+  .donationMethods,
+  .cryptoSectionHeader,
+  .cryptoWalletGrid,
+  .donationTransparency,
+  .donationContact {
+    width: min(var(--container), calc(100% - 28px));
+  }
+
+  .missionVisionSection,
+  .aboutStory,
+  .aboutJourney,
+  .aboutFuture {
+    padding: 64px 0 70px;
+  }
+
+  .hero h1,
+  .aboutHeroCopy h1,
+  .donateHeroCopy h1 {
+    font-size: clamp(36px, 10.4vw, 50px);
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+  }
+
+  .intro h2,
+  .missionVisionHeader h2,
+  .objectiveHeader h2,
+  .sectionHeading h2,
+  .fundHeader h2,
+  .supportSection h2,
+  .aboutStoryContent h2,
+  .aboutPrinciplesHeader h2,
+  .aboutJourneyHeading h2,
+  .aboutFutureLeft h2,
+  .aboutCta h2,
+  .donationSectionHeader h2,
+  .cryptoSectionHeader h2,
+  .donationTransparency h2,
+  .donationContact h2 {
+    font-size: clamp(31px, 8.6vw, 43px);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  .intro {
+    padding: 64px 0;
+    gap: 18px;
+  }
+
+  .intro > p,
+  .missionVisionHeader > p,
+  .aboutHeroCopy > p,
+  .aboutFutureRight p,
+  .donateHeroCopy > p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .eyebrow,
+  .sectionKicker {
+    margin-bottom: 16px;
+  }
+
+  .missionVisionHeader {
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+
+  .missionCard,
+  .visionCard {
+    padding: 26px 22px;
+  }
+
+  .missionCardTop {
+    margin-bottom: 30px;
+  }
+
+  .missionCard h3,
+  .visionCard h3 {
+    font-size: clamp(27px, 7.6vw, 34px);
+    line-height: 1.12;
+  }
+
+  .missionCard p,
+  .visionCard p {
+    line-height: 1.7;
+  }
+
+  .valuesSection {
+    padding-top: 56px;
+  }
+
+  .valuesHeading h3 {
+    font-size: clamp(31px, 8.6vw, 43px);
+    line-height: 1.08;
+  }
+
+  .valuesGrid,
+  .aboutPrinciplesGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .valueCard,
+  .aboutPrincipleCard {
+    padding: 24px 22px;
+  }
+
+  .valueCard h4 {
+    margin: 20px 0 10px;
+    font-size: 26px;
+  }
+
+  .valueCard p {
+    font-size: 15px;
+  }
+
+  .aboutHero {
+    padding: 48px 0 60px;
+  }
+
+  .aboutHeroActions,
+  .aboutCtaActions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .aboutSinceCard {
+    right: 0;
+    bottom: 0;
+    width: min(185px, 58%);
+    padding: 14px;
+  }
+
+  .aboutSinceCard strong {
+    font-size: 31px;
+  }
+
+  .aboutStoryLead {
+    font-size: 18px;
+  }
+
+  .aboutPrinciples {
+    padding: 64px 0 70px;
+  }
+
+  .aboutPrinciplesHeader,
+  .aboutJourneyHeading {
+    margin-bottom: 30px;
+  }
+
+  .journeyItem {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 25px 0;
+  }
+
+  .journeyFuture {
+    padding-inline: 20px;
+  }
+
+  .aboutCta {
+    padding: 30px 24px;
+    margin-bottom: 52px;
+  }
+
+  .fundCampaignInfo,
+  .gofundmeDonationCard,
+  .bankDonationCard,
+  .cryptoDonationIntro,
+  .cryptoWalletCard {
+    min-width: 0;
+  }
+
+  .fundCampaignInfo h3,
+  .gofundmeDonationCard h3,
+  .bankDonationCard h3,
+  .cryptoDonationIntro h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .footer {
+    gap: 26px 18px;
+  }
+
+  .footerBottom {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footerBrand {
+    grid-column: auto;
+  }
+}

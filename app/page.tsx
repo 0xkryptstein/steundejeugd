@@ -873,7 +873,7 @@ export default function Home() {
         </div>
 
         <div className="footerBottom">
-          <span>© 2026 Stichting Steun de Jeugd</span>
+          <span>© 2027 Stichting Steun de Jeugd</span>
           {/* <span>Website in ontwikkeling</span> */}
         </div>
       </footer>

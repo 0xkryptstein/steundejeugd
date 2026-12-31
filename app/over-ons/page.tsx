@@ -433,7 +433,7 @@ export default function AboutPage() {
         </div>
 
         <div className="footerBottom">
-          <span>© 2026 Stichting Steun de Jeugd</span>
+          <span>© 2027 Stichting Steun de Jeugd</span>
           {/* <span>Een initiatief van Stichting Steun de Jeugd</span> */}
         </div>
       </footer>

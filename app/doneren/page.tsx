@@ -316,7 +316,7 @@ export default function DonatePage() {
         </div>
 
         <div className="footerBottom">
-          <span>© 2026 Stichting Steun de Jeugd</span>
+          <span>© 2027 Stichting Steun de Jeugd</span>
 
           {/* <span>Stichting Steun de Jeugd</span> */}
         </div>

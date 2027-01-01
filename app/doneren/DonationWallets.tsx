@@ -2,65 +2,7 @@
 
 import { useState } from "react";
 
-type CryptoWallet = {
-  name: string;
-  ticker: string;
-  network: string;
-  address: string;
-  description: string;
-};
-
-/*
-  ==========================================================
-  HIER VOEG JE DE OFFICIËLE PUBLIC WALLETADRESSEN TOE
-  ==========================================================
-
-  Vul uitsluitend publieke ontvangstadressen in.
-  NOOIT private keys, recovery phrases of seed phrases.
-
-  Voorbeeld:
-
-  {
-    name: "Ethereum",
-    ticker: "ETH",
-    network: "Ethereum",
-    address: "0x1234...",
-    description: "ETH via het Ethereum netwerk.",
-  }
-*/
-
-const ETHEREUM_DONATION_ADDRESS = "0x2554b4700a9a9a3abe545507926D877eDa8a1be0";
-
-const cryptoWallets: CryptoWallet[] = [
-  {
-    name: "Bitcoin",
-    ticker: "BTC",
-    network: "Bitcoin",
-    address: "bc1qm7nvz6zaqrhmzudnkz5fd8r4qfp9x9yycv3nrx",
-    description: "Verstuur uitsluitend BTC via het Bitcoin-mainnet.",
-  },
-  {
-    name: "Ethereum",
-    ticker: "ETH",
-    network: "Ethereum",
-    address: ETHEREUM_DONATION_ADDRESS,
-    description: "Verstuur uitsluitend ETH via het Ethereum-mainnet.",
-  },
-  {
-    name: "Solana",
-    ticker: "SOL",
-    network: "Solana",
-    address: "64JghKcg3crqbBhmCirWbM2utRfFrDpLuhaU8BvbuFAs",
-    description: "Verstuur uitsluitend SOL via het Solana-mainnet.",
-  },
-  {
-    name: "USD Coin",
-    ticker: "USDC",
-    network: "Ethereum (ERC-20)",
-    address: ETHEREUM_DONATION_ADDRESS,
-    description: "Verstuur uitsluitend USDC (ERC-20) via het Ethereum-mainnet.",
-  },
-];
+import { cryptoWallets } from "../lib/crypto-wallets";
 
 export default function DonationWallets() {
   const [copiedWallet, setCopiedWallet] = useState<string | null>(null);
@@ -145,3 +87,4 @@ export default function DonationWallets() {
     </div>
   );
 }
+

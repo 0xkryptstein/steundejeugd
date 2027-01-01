@@ -4,6 +4,8 @@ import Image from "next/image";
 import FooterBankDetails from "../FooterBankDetails";
 import Link from "next/link";
 import DonationWallets from "./DonationWallets";
+import StripeDonationForm from "./StripeDonationForm";
+import { isStripeTestEnvironment, isStripeTestKey } from "../lib/stripe-donation";
 import CryptoDonationStats from "./CryptoDonationStats";
 import CopyIbanButton from "./CopyIbanButton";
 import {
@@ -128,6 +130,10 @@ export default function DonatePage() {
             rechtstreeks via een bankoverschrijving of met cryptocurrency.
           </p>
         </div>
+
+        {isStripeTestEnvironment() && (
+          <StripeDonationForm configured={isStripeTestKey(process.env.STRIPE_TEST_SECRET_KEY)} />
+        )}
 
         <div className="donationMethodGrid">
           <article className="gofundmeDonationCard">

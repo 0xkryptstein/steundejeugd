@@ -64,3 +64,42 @@ voor Solana zo nodig een archief-RPC, omdat publieke nodes oudere historie
 kunnen missen.
 
 Test de berekeningen met Node.js 22.18+ en `node --test tests/crypto-tracker.test.mjs`.
+
+## Stripe-donaties — alleen testomgeving
+
+De donatiepagina biedt in Vercel Preview/Development een eenmalige of maandelijkse
+Stripe Checkout-testdonatie in EUR (5, 10, 25, 50, 100, 250 euro of een eigen bedrag).
+De huidige testlimieten zijn € 1 – € 10.000. Maandelijks is de standaardkeuze.
+De productiepagina en API accepteren geen Stripe-testdonaties; live sleutels zijn
+eveneens geblokkeerd. De bestaande bank-, crypto- en GoFundMe-opties blijven staan.
+
+Server-side variabelen, uitsluitend voor Preview/Development:
+
+- `STRIPE_TEST_SECRET_KEY`: verplicht, een Stripe-sandboxesleutel met prefix
+  `sk_test_` (of een geschikte restricted key met `rk_test_`).
+- `STRIPE_TEST_WEBHOOK_SECRET`: optioneel tijdens het testen, vereist voor
+  ondertekende webhookverzoeken (prefix `whsec_`).
+- `STRIPE_TEST_DONATION_PRODUCT_ID`: optioneel, één Stripe-sandboxproduct
+  (`prod_...`) voor alle bedragen. Aanbevolen om losse testproducten te voorkomen.
+- `STRIPE_TEST_BASE_URL`: optioneel, een exact toegestane extra HTTPS-previeworigin.
+  De standaard Vercel-deployment- en branch-URL's zijn al toegestaan.
+- `STRIPE_ALLOW_LOCAL_TEST=true`: lokaal testen met een productiebuild (zonder
+  Vercel-omgeving). `pnpm dev` staat lokaal testen standaard toe.
+
+Er is geen publishable key nodig: Stripe Checkout wordt server-side gestart.
+`GET /api/stripe/checkout` controleert de sandboxverbinding zonder een betaling
+aan te maken. De bedankpagina verifieert de ontvangen Checkout Session bij Stripe.
+
+Webhook: maak een sandbox-eventbestemming aan voor
+`/api/stripe/webhook`, zodra de preview-URL voor Stripe bereikbaar is. Voor lokale
+ontwikkeling kan de Stripe CLI de verzoeken doorsturen:
+`stripe listen --forward-to localhost:3000/api/stripe/webhook`.
+Selecteer `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+`checkout.session.async_payment_failed`, `invoice.paid`, `invoice.payment_failed`,
+`customer.subscription.updated` en `customer.subscription.deleted`.
+Sla de signing secret uitsluitend server-side op. Vercel Deployment Protection kan
+externe webhookverzoeken blokkeren; gebruik zo nodig de lokale CLI of een apart
+toegankelijk sandboxendpoint. De webhook verifieert events en logt type en ID;
+er is nog geen persistente donatieboekhouding, automatische e-mail of klantportaal.
+
+Tests: `node --test tests/*.test.mjs`.

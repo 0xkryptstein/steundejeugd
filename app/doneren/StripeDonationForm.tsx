@@ -1,11 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { DONATION_AMOUNTS, formatDonation, parseDonationAmount, type DonationFrequency } from "../lib/stripe-donation";
+import { DONATION_AMOUNTS, buildCheckoutBody, formatDonation, isTrustedStripeCheckoutUrl, parseDonationAmount, type DonationFrequency } from "../lib/stripe-donation";
 
 const messages: Record<string, string> = {
   cancelled: "Je bent teruggekeerd uit de testbetaling. Er is geen nieuwe testdonatie bevestigd.",
-  invalid: "Kies een geldig bedrag tussen € 1 en € 10.000 en probeer het opnieuw.",
+  invalid: "Het vorige verzoek kon niet worden verwerkt. Probeer het opnieuw.",
+  invalid_amount: "Kies een geldig bedrag tussen € 1 en € 10.000 en probeer het opnieuw.",
+  invalid_frequency: "Kies eenmalig of maandelijks en probeer het opnieuw.",
+  invalid_session: "Het verzoeknummer is ongeldig. Probeer het opnieuw.",
+  invalid_request: "Het formulier kon niet worden verwerkt. Probeer het opnieuw.",
+  invalid_origin: "Open deze donatiepagina rechtstreeks in de testomgeving en probeer opnieuw.",
+  network: "De verbinding is onderbroken. Probeer het opnieuw.",
   unavailable: "Stripe Checkout is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
   rate_limit: "Je hebt te veel pogingen gedaan. Wacht een minuut voordat je opnieuw probeert.",
 };
@@ -16,12 +22,17 @@ export default function StripeDonationForm({ configured }: { configured: boolean
   const [custom, setCustom] = useState("");
   const [notice, setNotice] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const idRef = useRef<HTMLInputElement>(null);
+  const [ready, setReady] = useState(false);
+  const inFlight = useRef(false);
+  const attempt = useRef<{ selection: string; id: string } | null>(null);
 
   useEffect(() => {
     const readNotice = () => {
       const status = new URLSearchParams(window.location.search).get("stripe") ?? "";
-      setNotice(messages[status] ?? "");
+      setNotice(Object.prototype.hasOwnProperty.call(messages, status) ? messages[status] : "");
+      setReady(true);
+      inFlight.current = false;
+      attempt.current = null;
       setSubmitting(false);
     };
     readNotice();
@@ -36,18 +47,50 @@ export default function StripeDonationForm({ configured }: { configured: boolean
     setSelected("custom");
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
-    if (!configured || cents === null || submitting || !idRef.current) {
-      event.preventDefault();
-      return;
-    }
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!ready || !configured || cents === null || inFlight.current) return;
     if (!window.crypto?.randomUUID) {
-      event.preventDefault();
       setNotice("Open deze testomgeving via een beveiligde verbinding (HTTPS).");
       return;
     }
-    idRef.current.value = window.crypto.randomUUID();
+    const selection = `${frequency}:${cents}`;
+    if (attempt.current?.selection !== selection) {
+      attempt.current = { selection, id: window.crypto.randomUUID() };
+    }
+    // Preserve this exact snapshot even when React rerenders the form.
+    const body = buildCheckoutBody((cents / 100).toFixed(2), frequency, attempt.current.id);
+    inFlight.current = true;
     setSubmitting(true);
+    setNotice("");
+    let navigating = false;
+    try {
+      const response = await fetch("/api/stripe/checkout", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        credentials: "same-origin",
+        cache: "no-store",
+        redirect: "error",
+        body,
+      });
+      const result = await response.json();
+      if (response.ok && result.mode === "test" && isTrustedStripeCheckoutUrl(result.checkoutUrl)) {
+        window.location.assign(result.checkoutUrl);
+        navigating = true;
+        return;
+      }
+      const code = typeof result.error === "string" ? result.error : "unavailable";
+      setNotice(Object.prototype.hasOwnProperty.call(messages, code) ? messages[code] : messages.unavailable);
+      // A definitive validation error needs a fresh submission ID.
+      if (response.status === 400) attempt.current = null;
+    } catch {
+      setNotice(messages.network);
+    } finally {
+      if (!navigating) {
+        inFlight.current = false;
+        setSubmitting(false);
+      }
+    }
   }
 
   return (
@@ -59,11 +102,9 @@ export default function StripeDonationForm({ configured }: { configured: boolean
         <p>Geef eenmalig of ondersteun Stichting Steun de Jeugd iedere maand. Kies zelf welk bedrag bij je past.</p>
         <p className="stripeDonationSafe">Veilig betalen via Stripe. Je betaalgegevens worden door Stripe verwerkt, niet door onze website.</p>
       </div>
-      <form className="stripeDonationForm" action="/api/stripe/checkout" method="post" onSubmit={submit}>
-        <input type="hidden" name="frequency" value={frequency} />
-        <input type="hidden" name="amount" value={amount} />
-        <input type="hidden" name="submission_id" ref={idRef} defaultValue="" />
-        <fieldset className="stripeDonationFieldset">
+      <form className="stripeDonationForm" action="/api/stripe/checkout" method="post" onSubmit={submit} aria-busy={submitting}>
+        <noscript><p className="stripeDonationNotice">Schakel JavaScript in om de testdonatie te starten.</p></noscript>
+        <fieldset className="stripeDonationFieldset" disabled={submitting}>
           <legend>Hoe vaak wil je bijdragen?</legend>
           <div className="stripeFrequency">
             <label>
@@ -76,7 +117,7 @@ export default function StripeDonationForm({ configured }: { configured: boolean
             </label>
           </div>
         </fieldset>
-        <fieldset className="stripeDonationFieldset">
+        <fieldset className="stripeDonationFieldset" disabled={submitting}>
           <legend>Kies een bedrag</legend>
           <div className="stripeAmountGrid">
             {DONATION_AMOUNTS.map(value => (
@@ -102,7 +143,7 @@ export default function StripeDonationForm({ configured }: { configured: boolean
         </div>
         {notice && <p className="stripeDonationNotice" role="status">{notice}</p>}
         {!configured && <p className="stripeDonationNotice" role="status">Stripe is nog niet ingesteld voor deze testomgeving.</p>}
-        <button className="primaryButton stripeDonationButton" type="submit" disabled={!configured || cents === null || submitting}>
+        <button className="primaryButton stripeDonationButton" type="submit" disabled={!ready || !configured || cents === null || submitting}>
           {submitting ? "Stripe Checkout openen…" : "Verder naar testdonatie"} <span aria-hidden="true">→</span>
         </button>
         <p className="stripeDonationHint">{frequency === "monthly" ? "Dit simuleert een doorlopende maandelijkse bijdrage. " : "Dit simuleert één betaling. "}Gebruik uitsluitend Stripe-testgegevens. Er wordt geen werkelijk bedrag afgeschreven.</p>

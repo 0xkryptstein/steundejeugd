@@ -9,14 +9,6 @@ export function getStripeTestClient(): Stripe {
   return new Stripe(secret, { timeout: 10_000, maxNetworkRetries: 1 });
 }
 
-export function isTrustedStripeCheckoutUrl(value: string): boolean {
-  try {
-    const u = new URL(value);
-    return u.protocol === "https:" && !u.username && !u.password &&
-      ["checkout.stripe.com", "pay.steundejeugd.nl"].includes(u.hostname);
-  } catch { return false; }
-}
-
 export function isDonationTestSession(session: Stripe.Checkout.Session): boolean {
   return !session.livemode && session.currency === "eur" && session.metadata?.purpose === DONATION_MARKER &&
     session.metadata?.environment === "test" &&

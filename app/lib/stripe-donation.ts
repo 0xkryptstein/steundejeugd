@@ -35,6 +35,35 @@ export function isSubmissionId(value: unknown): value is string {
   return typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 }
 
+export type CheckoutRequest = { amount: number; frequency: DonationFrequency; submissionId: string };
+export type CheckoutInputError = "invalid_amount" | "invalid_frequency" | "invalid_session" | "invalid_request";
+
+/** Serialize the selected value directly, not via a React-managed hidden field. */
+export function buildCheckoutBody(amount: string, frequency: DonationFrequency, submissionId: string): URLSearchParams {
+  return new URLSearchParams({ amount, frequency, submission_id: submissionId });
+}
+
+export function parseCheckoutBody(body: string): { ok: true; value: CheckoutRequest } | { ok: false; error: CheckoutInputError } {
+  const form = new URLSearchParams(body);
+  if (["frequency", "amount", "submission_id"].some(key => form.getAll(key).length > 1)) return { ok: false, error: "invalid_request" };
+  const amount = parseDonationAmount(form.get("amount"));
+  if (amount === null) return { ok: false, error: "invalid_amount" };
+  const frequency = parseFrequency(form.get("frequency"));
+  if (!frequency) return { ok: false, error: "invalid_frequency" };
+  const submissionId = form.get("submission_id");
+  if (!isSubmissionId(submissionId)) return { ok: false, error: "invalid_session" };
+  return { ok: true, value: { amount, frequency, submissionId } };
+}
+
+export function isTrustedStripeCheckoutUrl(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" && !u.username && !u.password && !u.port &&
+      ["checkout.stripe.com", "pay.steundejeugd.nl"].includes(u.hostname);
+  } catch { return false; }
+}
+
 export function isTestSessionId(value: unknown): value is string {
   return typeof value === "string" && /^cs_test_[a-zA-Z0-9]{10,250}$/.test(value);
 }

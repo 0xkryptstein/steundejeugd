@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   DONATION_AMOUNTS, parseDonationAmount, parseFrequency, isStripeTestEnvironment,
   isStripeTestKey, checkoutOrigin, createDonationSessionParams, isTestSessionId,
-  isSubmissionId, allowCheckoutAttempt,
+  isSubmissionId, allowCheckoutAttempt, buildCheckoutBody, parseCheckoutBody, isTrustedStripeCheckoutUrl,
 } from "../app/lib/stripe-donation.ts";
 
 test("preset and custom amounts are exact integer cents", () => {
@@ -68,4 +68,35 @@ test("test session IDs, idempotency IDs, and request burst limit", () => {
   for (let i=0;i<10;i++) assert.equal(allowCheckoutAttempt("unit-test",100),true);
   assert.equal(allowCheckoutAttempt("unit-test",100),false);
   assert.equal(allowCheckoutAttempt("unit-test",60100),true);
+});
+
+test("submit payload round-trips the exact selection and a stable request ID", () => {
+  const id = "550e8400-e29b-41d4-a716-446655440000";
+  for (const frequency of ["once", "monthly"]) {
+    for (const euros of [...DONATION_AMOUNTS.map(String), "12,34", "10000"]) {
+      const body = buildCheckoutBody(euros, frequency, id);
+      assert.equal(body.get("submission_id"), id);
+      assert.deepEqual(parseCheckoutBody(body.toString()), {
+        ok: true, value: { amount: parseDonationAmount(euros), frequency, submissionId: id }
+      });
+      const selection = parseCheckoutBody(body.toString()).value;
+      const params = createDonationSessionParams(selection.amount, selection.frequency, "https://preview.example");
+      assert.equal(params.line_items[0].price_data.unit_amount, selection.amount);
+      assert.equal(params.mode, frequency === "monthly" ? "subscription" : "payment");
+    }
+  }
+});
+
+test("missing request IDs don't falsely report a valid amount as invalid", () => {
+  const id = "550e8400-e29b-41d4-a716-446655440000";
+  assert.deepEqual(parseCheckoutBody("amount=25&frequency=monthly&submission_id="), { ok: false, error: "invalid_session" });
+  assert.deepEqual(parseCheckoutBody("amount=25&frequency=monthly"), { ok: false, error: "invalid_session" });
+  assert.deepEqual(parseCheckoutBody(buildCheckoutBody("0","monthly",id).toString()), { ok: false, error: "invalid_amount" });
+  assert.deepEqual(parseCheckoutBody("amount=25&frequency=weekly&submission_id="+id), { ok: false, error: "invalid_frequency" });
+  assert.deepEqual(parseCheckoutBody("amount=25&amount=50&frequency=monthly&submission_id="+id), { ok: false, error: "invalid_request" });
+});
+
+test("redirects only to trusted Stripe Checkout HTTPS domains", () => {
+  for (const url of ["https://checkout.stripe.com/c/pay/cs_test_example","https://pay.steundejeugd.nl/c/pay/cs_test_example"]) assert.equal(isTrustedStripeCheckoutUrl(url),true);
+  for (const url of [null,"http://checkout.stripe.com","https://checkout.stripe.com.evil.example","https://checkout.stripe.com:1234","https://attacker@checkout.stripe.com","javascript:alert(1)","https://steundejeugd.nl"]) assert.equal(isTrustedStripeCheckoutUrl(url),false);
 });

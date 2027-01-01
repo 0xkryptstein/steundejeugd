@@ -4,6 +4,7 @@ import Image from "next/image";
 import FooterBankDetails from "../FooterBankDetails";
 import Link from "next/link";
 import DonationWallets from "./DonationWallets";
+import CryptoDonationStats from "./CryptoDonationStats";
 import CopyIbanButton from "./CopyIbanButton";
 import {
   DONATION_BANK_NAME,
@@ -227,6 +228,7 @@ export default function DonatePage() {
         </div>
 
         <DonationWallets />
+        <CryptoDonationStats />
       </section>
 
       <section className="donationTransparency">
@@ -324,3 +326,4 @@ export default function DonatePage() {
     </main>
   );
 }
+
